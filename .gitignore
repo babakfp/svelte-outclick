@@ -3,5 +3,4 @@
 /.svelte-kit/
 /.vercel/
 /dist/
-vite.config.ts.timestamp-*
-pnpm-lock.yaml
+/vite.config.ts.timestamp-*
