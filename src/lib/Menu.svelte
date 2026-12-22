@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { page } from "$app/stores"
+    import { page } from "$app/state"
 
     const items = [
         { title: "HOME", href: "/" },
@@ -14,8 +14,10 @@
             {#each items as item}
                 <li>
                     <a
-                        class="flex h-14 items-center px-4 text-xs text-gray-400 duration-150 hover:text-gray-50"
-                        class:text-gray-50={item.href === $page.url.pathname}
+                        class={[
+                            "flex h-14 items-center px-4 text-xs text-gray-400 duration-150 hover:text-gray-50",
+                            { "text-gray-50": item.href === page.url.pathname },
+                        ]}
                         href={item.href}
                     >
                         {item.title}

@@ -1,6 +1,6 @@
 <script lang="ts">
     import { OutClick } from "svelte-outclick"
-    import { count } from "$lib/count.svelte.js"
+    import { count } from "#lib/count.svelte.js"
 </script>
 
 <OutClick

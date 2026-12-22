@@ -80,8 +80,8 @@
         if (!(target instanceof Node)) return false
 
         if (
-            (includeSelf && wrapper.contains(target)) ||
-            (!wrapper.contains(target) && !didClickOnExcludedElement(target))
+            (includeSelf && wrapper.contains(target))
+            || (!wrapper.contains(target) && !didClickOnExcludedElement(target))
         ) {
             return true
         }
@@ -112,9 +112,9 @@
     const handleKeydown = (e: KeyboardEvent): void => {
         if (
             // With `on:click`, the A11Y `keydown` event doesn't trigger on `document.body`, so we are just duplicating the same behavior here.
-            e.target !== document.body &&
+            e.target !== document.body
             // With `on:click`, the A11Y `keydown`, only these keys trigger the event
-            ["Enter", "NumpadEnter", "Space"].includes(e.code)
+            && ["Enter", "NumpadEnter", "Space"].includes(e.code)
         ) {
             if (isOutsideEventHappen(e.target)) {
                 onOutClick(e)

@@ -3,9 +3,9 @@
     import type { Snippet } from "svelte"
     import { LoadingBar } from "svelte-loading-bar"
     import { fly } from "svelte/transition"
-    import { navigating, page } from "$app/stores"
-    import Counter from "$lib/Counter.svelte"
-    import Menu from "$lib/Menu.svelte"
+    import { navigating, page } from "$app/state"
+    import Counter from "#lib/Counter.svelte"
+    import Menu from "#lib/Menu.svelte"
 
     let {
         children,
@@ -16,10 +16,10 @@
     let description = $state("Listen to clicks that happen outside.")
     $effect(() => {
         if (!navigating) return
-        if ($page.url.pathname === "/exclude") {
+        if (page.url.pathname === "/exclude") {
             description = "Exclude elements from triggering the event."
         }
-        if ($page.url.pathname === "/half-click") {
+        if (page.url.pathname === "/half-click") {
             description = "Trigger on pointer-down instead of full click."
         }
     })
@@ -38,7 +38,7 @@
             <span class="text-xs text-gray-400">TIMES CLICKED OUTSIDE</span>
         </div>
 
-        {#key $page.url.pathname}
+        {#key page.url.pathname}
             <div class="grid gap-2" in:fly={{ y: 64, duration: 300 }}>
                 {@render children()}
             </div>
